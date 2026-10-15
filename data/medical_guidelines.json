@@ -1,0 +1,72 @@
+{
+  "guidelines": [
+    {
+      "id": "ADA-2024-GL01",
+      "topic": "First-line Therapy for Type 2 Diabetes",
+      "content": "First-line therapy for type 2 diabetes typically includes lifestyle modifications (weight management, physical activity, healthy diet) and pharmacotherapy with Metformin unless contraindicated. The standard glycemic target is HbA1c < 7.0% for nonpregnant adults without significant hypoglycemia.",
+      "evidence_level": "Grade A",
+      "source": "ADA Standards of Care in Diabetes 2024 - Pharmacologic Approaches"
+    },
+    {
+      "id": "ADA-2024-GL02",
+      "topic": "Metformin Dosing and Renal Impairment",
+      "content": "Metformin is safe when estimated glomerular filtration rate (eGFR) is >= 45 mL/min/1.73m2. If eGFR is between 30 and 44 mL/min/1.73m2, reduce maximum dose to 1000 mg/day. Metformin is strictly CONTRAINDICATED when eGFR < 30 mL/min/1.73m2 due to high risk of lactic acidosis.",
+      "evidence_level": "Grade A",
+      "source": "ADA / KDIGO Consensus on Diabetes Management in CKD"
+    },
+    {
+      "id": "ADA-2024-GL03",
+      "topic": "Step-up Dual Therapy when HbA1c remains above target (> 8%)",
+      "content": "In adults with type 2 diabetes on Metformin whose HbA1c remains above target (e.g. HbA1c > 8.0%), add a second glucose-lowering agent based on patient comorbidities: (1) If patient has established ASCVD (Atherosclerotic Cardiovascular Disease) or high CVD risk, add a GLP-1 Receptor Agonist (e.g., Dulaglutide, Semaglutide, Liraglutide) with proven CVD benefit or SGLT2 inhibitor. (2) If patient has Heart Failure (HF) or Chronic Kidney Disease (CKD: eGFR 20-60 or albuminuria), add an SGLT2 inhibitor (e.g., Empagliflozin, Dapagliflozin). (3) If compelling need to minimize weight gain or promote weight loss, choose GLP-1 RA or dual GIP/GLP-1 RA (Tirzepatide). (4) If cost is a major constraint, consider Sulfonylurea (Glimepiride, Gliclazide) or Thiazolidinedione (Pioglitazone).",
+      "evidence_level": "Grade A",
+      "source": "ADA Standards of Care 2024 - Chapter 9: Pharmacologic Approaches to Glycemic Treatment"
+    },
+    {
+      "id": "ADA-2024-GL04",
+      "topic": "Injectable Therapy and Insulin Initiation",
+      "content": "When HbA1c is severely elevated (>= 10% or >= 2% above target) or when symptomatic catabolism (weight loss, ketosis) is present, consider early introduction of basal insulin or combination injectable therapy (basal insulin + GLP-1 RA). If GLP-1 RA is already used, add basal insulin at 10 units/day or 0.1-0.2 units/kg/day.",
+      "evidence_level": "Grade B",
+      "source": "ADA Standards of Care 2024"
+    },
+    {
+      "id": "BYT-VN-2020-GL05",
+      "topic": "Hướng dẫn chẩn đoán và điều trị Đái tháo đường típ 2 - Bộ Y tế Việt Nam",
+      "content": "Theo Quyết định số 5481/QĐ-BYT: Mục tiêu điều trị chung HbA1c < 7.0% (53 mmol/mol), Glucose huyết tương lúc đói 4.4 - 7.2 mmol/L (80 - 130 mg/dL). Trường hợp bệnh nhân 55 tuổi chưa có biến chứng nặng, duy trì Metformin và bổ sung ức chế SGLT2 hoặc đồng vận GLP-1 nếu có nguy cơ tim mạch - thận; hoặc phối hợp ức chế DPP-4 (Sitagliptin, Vildagliptin) nếu ưu tiên tránh hạ đường huyết nghiêm trọng.",
+      "evidence_level": "Quy chuẩn Quốc gia",
+      "source": "Bộ Y tế Việt Nam - Quyết định 5481/QĐ-BYT"
+    }
+  ],
+  "patients_ehr": [
+    {
+      "patient_id": "PT-5501",
+      "demographics": {
+        "age": 55,
+        "gender": "Male",
+        "weight_kg": 78,
+        "height_cm": 168,
+        "bmi": 27.6
+      },
+      "diagnosis": "Type 2 Diabetes Mellitus (E11.9) diagnosed 3 years ago",
+      "current_medications": [
+        "Metformin 1000mg BID (twice daily, total 2000mg/day)"
+      ],
+      "lab_results": {
+        "hba1c": 8.4,
+        "fasting_glucose_mg_dl": 168,
+        "egfr_ml_min": 78.5,
+        "creatinine_mg_dl": 1.05,
+        "alt_u_l": 26,
+        "ast_u_l": 24,
+        "blood_pressure": "134/82 mmHg",
+        "uacr_mg_g": 45
+      },
+      "comorbidities": [
+        "Overweight (BMI 27.6)",
+        "Early stage Microalbuminuria (UACR 45 mg/g)",
+        "No documented Heart Failure or stroke history"
+      ],
+      "allergies": "None reported",
+      "notes": "Patient compliant with Metformin, but glycemic control is suboptimal (HbA1c 8.4% vs target < 7.0%). Renal function preserved (eGFR 78.5). Patient expresses interest in treatments that aid weight management and protect kidneys."
+    }
+  ]
+}

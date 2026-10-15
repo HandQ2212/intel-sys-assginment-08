@@ -1,0 +1,128 @@
+{
+  "companies": [
+    {
+      "ticker": "FPT",
+      "company_name": "Công ty Cổ phần FPT",
+      "sector": "Công nghệ thông tin & Viễn thông",
+      "exchange": "HOSE",
+      "financials_5yr": [
+        {
+          "year": 2020,
+          "revenue_bil_vnd": 29830,
+          "net_profit_bil_vnd": 4422,
+          "eps_vnd": 3480,
+          "pe_ratio": 12.8,
+          "roe_pct": 24.5,
+          "gross_margin_pct": 39.2
+        },
+        {
+          "year": 2021,
+          "revenue_bil_vnd": 35657,
+          "net_profit_bil_vnd": 5349,
+          "eps_vnd": 4350,
+          "pe_ratio": 17.5,
+          "roe_pct": 27.1,
+          "gross_margin_pct": 38.8
+        },
+        {
+          "year": 2022,
+          "revenue_bil_vnd": 44017,
+          "net_profit_bil_vnd": 6491,
+          "eps_vnd": 4980,
+          "pe_ratio": 15.2,
+          "roe_pct": 28.3,
+          "gross_margin_pct": 39.4
+        },
+        {
+          "year": 2023,
+          "revenue_bil_vnd": 52618,
+          "net_profit_bil_vnd": 7788,
+          "eps_vnd": 5860,
+          "pe_ratio": 18.4,
+          "roe_pct": 29.5,
+          "gross_margin_pct": 39.1
+        },
+        {
+          "year": 2024,
+          "revenue_bil_vnd": 62900,
+          "net_profit_bil_vnd": 9420,
+          "eps_vnd": 6850,
+          "pe_ratio": 22.1,
+          "roe_pct": 30.2,
+          "gross_margin_pct": 40.5
+        }
+      ],
+      "qualitative_reports": [
+        {
+          "report_id": "FPT-2024-Q4",
+          "title": "Báo cáo phân tích FPT: Động lực bứt phá từ Xuất khẩu phần mềm và Trí tuệ nhân tạo (AI)",
+          "source": "SSI Research / VNDirect",
+          "date": "2024-12-15",
+          "content": "FPT duy trì tốc độ tăng trưởng kép hai con số (CAGR > 20%) trong 5 năm liên tiếp nhờ vào mảng Xuất khẩu Phần mềm (Global IT Services) bứt phá tại thị trường Nhật Bản, Mỹ và Châu Âu. Việc FPT mở rộng hợp tác chiến lược với NVIDIA xây dựng nhà máy AI Factory tại Việt Nam đã thúc đẩy biên lợi nhuận mảng công nghệ cao. Hệ số P/E của FPT đã tái định giá (re-rating) từ mức 12.8x năm 2020 lên 22.1x năm 2024, phản ánh vị thế cổ phiếu công nghệ dẫn đầu với dòng tiền mặt dồi dào và tỷ lệ đòn bẩy tài chính rất thấp."
+        }
+      ]
+    },
+    {
+      "ticker": "MWG",
+      "company_name": "Công ty Cổ phần Đầu tư Thế Giới Di Động",
+      "sector": "Bán lẻ tiêu dùng",
+      "exchange": "HOSE",
+      "financials_5yr": [
+        {
+          "year": 2020,
+          "revenue_bil_vnd": 108546,
+          "net_profit_bil_vnd": 3920,
+          "eps_vnd": 3460,
+          "pe_ratio": 14.1,
+          "roe_pct": 25.8,
+          "gross_margin_pct": 22.1
+        },
+        {
+          "year": 2021,
+          "revenue_bil_vnd": 122958,
+          "net_profit_bil_vnd": 4901,
+          "eps_vnd": 4150,
+          "pe_ratio": 16.8,
+          "roe_pct": 27.4,
+          "gross_margin_pct": 22.5
+        },
+        {
+          "year": 2022,
+          "revenue_bil_vnd": 133405,
+          "net_profit_bil_vnd": 4100,
+          "eps_vnd": 2800,
+          "pe_ratio": 15.6,
+          "roe_pct": 17.5,
+          "gross_margin_pct": 22.9
+        },
+        {
+          "year": 2023,
+          "revenue_bil_vnd": 118280,
+          "net_profit_bil_vnd": 168,
+          "eps_vnd": 115,
+          "pe_ratio": 372.0,
+          "roe_pct": 0.7,
+          "gross_margin_pct": 19.1
+        },
+        {
+          "year": 2024,
+          "revenue_bil_vnd": 134200,
+          "net_profit_bil_vnd": 3810,
+          "eps_vnd": 2610,
+          "pe_ratio": 23.5,
+          "roe_pct": 15.2,
+          "gross_margin_pct": 23.8
+        }
+      ],
+      "qualitative_reports": [
+        {
+          "report_id": "MWG-2024-Q4",
+          "title": "Báo cáo phân tích MWG: Tái cơ cấu toàn diện và chuỗi Bách Hóa Xanh đạt điểm hòa vốn",
+          "source": "Bản Việt / Mirae Asset",
+          "date": "2024-12-20",
+          "content": "Năm 2023 là năm bản lề khó khăn của MWG do cuộc chiến giá rẻ thiết bị di động (ICT) và sức mua suy yếu, khiến lợi nhuận sụt giảm mạnh về 168 tỷ VND, đẩy chỉ số P/E kỹ thuật vọt lên 372x do mẫu số EPS quá nhỏ. Tuy nhiên, bước sang năm 2024, MWG đã thực hiện chiến dịch tái cấu trúc 'Giảm lượng tăng chất', đóng các cửa hàng kém hiệu quả, đưa chuỗi Bách Hóa Xanh (BHX) có lãi hoạt động và hoàn tất phát hành riêng lẻ 5% cổ phần BHX. Hệ số P/E năm 2024 bình ổn trở lại mức 23.5x khi lợi nhuận hồi phục về 3,810 tỷ VND."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  agent-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: intelligent_agent_hub
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - APP_ENV=production
+    volumes:
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/benchmarks')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

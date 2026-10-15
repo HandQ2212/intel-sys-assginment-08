@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent, RAG & Knowledge Graph Hub - PTIT Assignment 08</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Vis-Network for Knowledge Graph -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        #network-container { height: 500px; width: 100%; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #fafafa; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 bg-red-600 rounded-xl flex items-center justify-center font-bold text-xl shadow-lg border border-red-400">
+                    PTIT
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Hệ Thống Trí Tuệ Nhân Tạo: Agentic RAG & Knowledge Graph</h1>
+                    <p class="text-xs text-blue-200">Assignment 08 (Chương 4) &bull; Sinh viên: Nguyễn Nam Hải (B23DCCN277) &bull; Lớp: D23CTPM01</p>
+                </div>
+            </div>
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-2 bg-slate-800/60 p-1.5 rounded-xl backdrop-blur-md border border-slate-700">
+                <button onclick="switchTab('medical')" id="tab-btn-medical" class="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-heart-pulse text-red-300"></i> AI Agent Y Tế
+                </button>
+                <button onclick="switchTab('financial')" id="tab-btn-financial" class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-emerald-300"></i> Multi-Agent Tài Chính
+                </button>
+                <button onclick="switchTab('graph')" id="tab-btn-graph" class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project text-purple-300"></i> Knowledge Graph
+                </button>
+                <button onclick="switchTab('benchmark')" id="tab-btn-benchmark" class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced text-amber-300"></i> Benchmarking
+                </button>
+                <a href="https://github.com/HandQ2212/intel-sys-assginment-08.git" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 transition-all flex items-center gap-1.5" title="GitHub Repository">
+                    <i class="fa-brands fa-github text-base"></i> GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: MEDICAL AI AGENT -->
+        <!-- ========================================== -->
+        <section id="tab-medical" class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-2">
+                            <i class="fa-solid fa-notes-medical mr-1"></i> Lâm Sàng Đái Tháo Đường Type 2
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-900">Medical AI Agent & Clinical RAG</h2>
+                        <p class="text-sm text-slate-500">Tích hợp Khử nhận dạng HIPAA, tra cứu hồ sơ EHR, duyệt Knowledge Graph phác đồ ADA và Zero-Hallucination Guardrail.</p>
+                    </div>
+                    <button onclick="runMedicalDemo()" class="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Chạy Kịch Bản Mẫu (Nam 55 tuổi)
+                    </button>
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Truy vấn ca bệnh lâm sàng:</label>
+                    <div class="flex gap-2">
+                        <input id="med-query-input" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" value="Bệnh nhân nam 55 tuổi, tiểu đường type 2, đang dùng Metformin nhưng HbA1c > 8%, cần đổi thuốc gì?">
+                        <button onclick="submitMedicalQuery()" class="bg-slate-900 hover:bg-black text-white font-semibold px-6 py-3 rounded-xl shadow transition-all">Gửi</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả Medical Agent -->
+            <div id="med-results-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 hidden">
+                <!-- Cột trái: Tiến trình ReAct Reasoning Trace -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-indigo-600"></i> Tiến Trình Lập Luận (ReAct Trace)
+                        </h3>
+                        <div id="med-trace-list" class="space-y-3 text-xs">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Thẻ thông số EHR & RAGAS -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-emerald-600"></i> Chỉ Số RAGAS & Guardrail
+                        </h3>
+                        <div class="space-y-2 text-xs" id="med-ragas-box">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Khuyến nghị lâm sàng chính thức -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-file-medical text-red-600"></i> Báo Cáo Khuyến Nghị Điều Trị Chính Thức
+                            </h3>
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-shield-check"></i> Zero-Hallucination Verified
+                            </span>
+                        </div>
+                        <div id="med-answer-content" class="prose prose-sm max-w-none text-slate-700 whitespace-pre-line leading-relaxed">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: FINANCIAL MULTI-AGENT -->
+        <!-- ========================================== -->
+        <section id="tab-financial" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
+                            <i class="fa-solid fa-building-columns mr-1"></i> Multi-Agent Chứng Khoán
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-900">Financial Multi-Agent & Tabular-RAG</h2>
+                        <p class="text-sm text-slate-500">Phân công 4 tác tử: News Sentiment, Technical Quant (VNINDEX30), Fundamental Tabular-RAG và Investment Orchestrator.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select id="fin-ticker1" class="border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
+                            <option value="FPT" selected>FPT (Công nghệ)</option>
+                        </select>
+                        <span class="text-xs font-bold text-slate-400">SO VỚI</span>
+                        <select id="fin-ticker2" class="border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
+                            <option value="MWG" selected>MWG (Bán lẻ)</option>
+                        </select>
+                        <button onclick="runFinancialAnalysis()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-xl shadow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Phân Tích P/E 5 Năm
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả Financial Multi-Agent -->
+            <div id="fin-results-container" class="space-y-6 hidden">
+                <!-- Biểu đồ và thông số định lượng -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-blue-600"></i> Diễn Biến Hệ Số Định Giá P/E 5 Năm (2020 - 2024)
+                        </h3>
+                        <div class="h-64">
+                            <canvas id="peComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-indigo-600"></i> Phân Tích Tác Tử Chuyên Biệt
+                            </h3>
+                            <div class="space-y-3 text-xs" id="fin-agent-cards">
+                                <!-- Cards from News & Quant -->
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500" id="fin-ragas-box">
+                            <!-- RAGAS scores -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Báo cáo tổng hợp từ Orchestrator -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-file-contract text-emerald-600"></i> Báo Cáo Khuyến Nghị Đầu Tư Đa Tác Tử (Orchestrator Synthesis)
+                        </h3>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">
+                            Cơ sở: BCTC 5 năm & Time-series VNINDEX30
+                        </span>
+                    </div>
+                    <div id="fin-synthesis-content" class="prose prose-sm max-w-none text-slate-700 whitespace-pre-line leading-relaxed">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: KNOWLEDGE GRAPH EXPLORER -->
+        <!-- ========================================== -->
+        <section id="tab-graph" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 mb-2">
+                            <i class="fa-solid fa-circle-nodes mr-1"></i> GraphRAG & Ontology
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-900">Knowledge Graph Interactive Explorer</h2>
+                        <p class="text-sm text-slate-500">Trực quan hóa cấu trúc bộ ba (Triples: Subject - Predicate - Object) và duyệt quan hệ đa bước.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="loadGraph('diabetes')" id="btn-kg-med" class="px-4 py-2 text-sm font-semibold rounded-xl bg-purple-600 text-white shadow">
+                            <i class="fa-solid fa-syringe mr-1"></i> Diabetes Ontology
+                        </button>
+                        <button onclick="loadGraph('financial')" id="btn-kg-fin" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            <i class="fa-solid fa-sack-dollar mr-1"></i> Financial Stocks KG
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div id="network-container"></div>
+                    <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-solid fa-mouse-pointer mr-1"></i> Cuộn chuột để phóng to/thu nhỏ. Kéo các nút để xem cấu trúc mạng liên kết.</span>
+                        <span id="kg-stats" class="font-semibold text-slate-700"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: BENCHMARKING -->
+        <!-- ========================================== -->
+        <section id="tab-benchmark" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="pb-4 border-b border-slate-100">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">
+                        <i class="fa-solid fa-chart-pie mr-1"></i> So Sánh Định Lượng
+                    </span>
+                    <h2 class="text-2xl font-bold text-slate-900">Benchmarking: Naive RAG vs Agentic RAG</h2>
+                    <p class="text-sm text-slate-500">Đối chiếu toàn diện giữa mô hình RAG tiêu chuẩn (Vector DB + LLM) và kiến trúc Agentic RAG tích hợp Knowledge Graph.</p>
+                </div>
+
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-600 border-collapse">
+                        <thead class="bg-slate-100 text-slate-800 uppercase text-xs font-bold">
+                            <tr>
+                                <th class="p-3 border-b">Tiêu Chí Đánh Giá</th>
+                                <th class="p-3 border-b bg-rose-50 text-rose-900">Standard RAG (Naive)</th>
+                                <th class="p-3 border-b bg-indigo-50 text-indigo-900">Agentic RAG + Knowledge Graph</th>
+                            </tr>
+                        </thead>
+                        <tbody id="benchmark-table-body" class="divide-y divide-slate-100">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Học viện Công nghệ Bưu chính Viễn thông (PTIT) &bull; Khoa Công nghệ Thông tin 1</p>
+        <p class="mt-1">Học phần: Phát triển các hệ thống thông minh &bull; Giảng viên hướng dẫn: PGS.TS. Trần Đình Quế</p>
+    </footer>
+
+    <!-- JavaScript Code Logic -->
+    <script>
+        let currentTab = 'medical';
+        let chartInstance = null;
+        let networkInstance = null;
+
+        function switchTab(tab) {
+            currentTab = tab;
+            ['medical', 'financial', 'graph', 'benchmark'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).className = "px-4 py-2 text-sm font-semibold rounded-lg text-slate-300 hover:text-white transition-all flex items-center gap-2";
+            });
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tab}`);
+            activeBtn.className = "px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow transition-all flex items-center gap-2";
+
+            if (tab === 'graph') {
+                loadGraph('diabetes');
+            } else if (tab === 'benchmark') {
+                loadBenchmarks();
+            }
+        }
+
+        // ==========================================
+        // MEDICAL AGENT LOGIC
+        // ==========================================
+        function runMedicalDemo() {
+            document.getElementById('med-query-input').value = "Bệnh nhân nam 55 tuổi, tiểu đường type 2, đang dùng Metformin nhưng HbA1c > 8%, cần đổi thuốc gì?";
+            submitMedicalQuery();
+        }
+
+        async function submitMedicalQuery() {
+            const query = document.getElementById('med-query-input').value;
+            const container = document.getElementById('med-results-container');
+            container.classList.remove('hidden');
+
+            document.getElementById('med-trace-list').innerHTML = `<div class="p-3 bg-blue-50 text-blue-700 rounded-lg animate-pulse"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Agent đang kích hoạt ReAct Reasoning loop, tra cứu EHR & Knowledge Graph...</div>`;
+            document.getElementById('med-answer-content').innerHTML = `<p class="text-slate-400 italic">Đang tổng hợp câu trả lời lâm sàng...</p>`;
+
+            try {
+                const res = await fetch('/api/medical/diagnose', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({query})
+                });
+                const data = await res.json();
+
+                // Render Trace
+                let traceHtml = '';
+                data.trace.forEach(t => {
+                    traceHtml += `
+                        <div class="p-2.5 rounded-lg border border-slate-100 bg-slate-50">
+                            <div class="font-bold text-slate-800 flex items-center gap-1.5 mb-1">
+                                <span class="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px]">${t.step}</span>
+                                ${t.type}
+                            </div>
+                            ${t.thought ? `<div class="text-indigo-900 italic mb-1">💭 "${t.thought}"</div>` : ''}
+                            ${t.action ? `<div class="text-slate-700 font-mono text-[11px] bg-white p-1 rounded border mb-1">⚙️ ${t.action}</div>` : ''}
+                            <div class="text-emerald-700 font-medium">👁️ ${t.observation}</div>
+                        </div>
+                    `;
+                });
+                document.getElementById('med-trace-list').innerHTML = traceHtml;
+
+                // Render RAGAS
+                const ragas = data.ragas_metrics;
+                document.getElementById('med-ragas-box').innerHTML = `
+                    <div class="p-2 bg-slate-50 rounded border border-slate-100 flex justify-between"><span>Faithfulness:</span><span class="font-bold text-emerald-600">${(ragas.faithfulness * 100).toFixed(1)}%</span></div>
+                    <div class="p-2 bg-slate-50 rounded border border-slate-100 flex justify-between"><span>Context Relevance:</span><span class="font-bold text-blue-600">${(ragas.context_relevance * 100).toFixed(1)}%</span></div>
+                    <div class="p-2 bg-slate-50 rounded border border-slate-100 flex justify-between"><span>Answer Relevance:</span><span class="font-bold text-purple-600">${(ragas.answer_relevance * 100).toFixed(1)}%</span></div>
+                    <div class="p-2 bg-indigo-50 rounded border border-indigo-100 flex justify-between text-indigo-900 font-bold"><span>RAGAS Score:</span><span>${(ragas.ragas_harmonic_score * 100).toFixed(1)}%</span></div>
+                `;
+
+                // Render Answer
+                document.getElementById('med-answer-content').innerText = data.answer;
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('med-trace-list').innerHTML = `<div class="text-red-600">Lỗi kết nối tới Agent API.</div>`;
+            }
+        }
+
+        // ==========================================
+        // FINANCIAL AGENT LOGIC
+        // ==========================================
+        async function runFinancialAnalysis() {
+            const t1 = document.getElementById('fin-ticker1').value;
+            const t2 = document.getElementById('fin-ticker2').value;
+            const container = document.getElementById('fin-results-container');
+            container.classList.remove('hidden');
+
+            document.getElementById('fin-synthesis-content').innerHTML = `<p class="text-slate-400 italic">Multi-Agent đang phối hợp thu thập dữ liệu BCTC và chuỗi thời gian...</p>`;
+
+            try {
+                const res = await fetch('/api/financial/compare', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ticker1: t1, ticker2: t2})
+                });
+                const data = await res.json();
+
+                // Vẽ chart
+                const table = data.fundamental_analysis.tabular_comparison;
+                const years = table.map(r => r.year);
+                const pe1 = table.map(r => r[`${t1}_pe`]);
+                const pe2 = table.map(r => r[`${t2}_pe`]);
+
+                const ctx = document.getElementById('peComparisonChart').getContext('2d');
+                if (chartInstance) chartInstance.destroy();
+                chartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: [
+                            {
+                                label: `${t1} P/E Ratio`,
+                                data: pe1,
+                                borderColor: '#2563eb',
+                                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                                borderWidth: 3
+                            },
+                            {
+                                label: `${t2} P/E Ratio`,
+                                data: pe2,
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                                borderWidth: 3
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+
+                // Agent cards
+                const news1 = data.news_analysis[t1];
+                const news2 = data.news_analysis[t2];
+                const quant = data.quant_analysis;
+                document.getElementById('fin-agent-cards').innerHTML = `
+                    <div class="p-2.5 rounded bg-blue-50 border border-blue-100">
+                        <div class="font-bold text-blue-900"><i class="fa-solid fa-newspaper mr-1"></i> News Agent: ${t1}</div>
+                        <div class="text-blue-800">Tâm lý: ${news1.sentiment_label} (Score: ${news1.sentiment_score})</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-emerald-50 border border-emerald-100">
+                        <div class="font-bold text-emerald-900"><i class="fa-solid fa-newspaper mr-1"></i> News Agent: ${t2}</div>
+                        <div class="text-emerald-800">Tâm lý: ${news2.sentiment_label} (Score: ${news2.sentiment_score})</div>
+                    </div>
+                    <div class="p-2.5 rounded bg-slate-100 border border-slate-200">
+                        <div class="font-bold text-slate-800"><i class="fa-solid fa-chart-simple mr-1"></i> Quant Agent (VNINDEX30)</div>
+                        <div class="text-slate-600">Xu hướng: ${quant.technical_trend} | RSI(14): ${quant.rsi_14}</div>
+                    </div>
+                `;
+
+                // RAGAS
+                const ragas = data.ragas_metrics;
+                document.getElementById('fin-ragas-box').innerHTML = `
+                    <div class="font-bold text-slate-700 mb-1">RAGAS Quality Score: ${(ragas.ragas_harmonic_score * 100).toFixed(1)}%</div>
+                    <div>Faithfulness: ${(ragas.faithfulness * 100).toFixed(1)}% | Ans Relevance: ${(ragas.answer_relevance * 100).toFixed(1)}%</div>
+                `;
+
+                // Synthesis
+                document.getElementById('fin-synthesis-content').innerText = data.synthesis_report;
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ==========================================
+        // KNOWLEDGE GRAPH VISUALIZATION
+        // ==========================================
+        async function loadGraph(type) {
+            const btnMed = document.getElementById('btn-kg-med');
+            const btnFin = document.getElementById('btn-kg-fin');
+            if (type === 'diabetes') {
+                btnMed.className = "px-4 py-2 text-sm font-semibold rounded-xl bg-purple-600 text-white shadow";
+                btnFin.className = "px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200";
+            } else {
+                btnFin.className = "px-4 py-2 text-sm font-semibold rounded-xl bg-purple-600 text-white shadow";
+                btnMed.className = "px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200";
+            }
+
+            try {
+                const res = await fetch(`/api/graph/${type}`);
+                const data = await res.json();
+
+                const container = document.getElementById('network-container');
+                const visData = {
+                    nodes: new vis.DataSet(data.nodes),
+                    edges: new vis.DataSet(data.edges)
+                };
+
+                const options = {
+                    nodes: {
+                        shape: 'dot',
+                        size: 16,
+                        font: { size: 12, face: 'Plus Jakarta Sans' }
+                    },
+                    edges: {
+                        font: { size: 10, align: 'middle' },
+                        color: { color: '#94a3b8', highlight: '#6366f1' },
+                        smooth: { type: 'continuous' }
+                    },
+                    physics: {
+                        stabilization: true,
+                        barnesHut: { gravitationalConstant: -2500, springLength: 120 }
+                    }
+                };
+
+                if (networkInstance) networkInstance.destroy();
+                networkInstance = new vis.Network(container, visData, options);
+
+                document.getElementById('kg-stats').innerText = `Tổng số: ${data.nodes.length} thực thể (nodes), ${data.edges.length} quan hệ bộ ba (triples)`;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ==========================================
+        // BENCHMARKS
+        // ==========================================
+        async function loadBenchmarks() {
+            try {
+                const res = await fetch('/api/benchmarks');
+                const data = await res.json();
+                let html = '';
+                data.metrics.forEach(m => {
+                    html += `
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="p-3 font-semibold text-slate-800">${m.criterion}</td>
+                            <td class="p-3 bg-rose-50/50 text-rose-950">${m.standard_rag}</td>
+                            <td class="p-3 bg-indigo-50/50 text-indigo-950 font-medium">${m.agentic_rag}</td>
+                        </tr>
+                    `;
+                });
+                document.getElementById('benchmark-table-body').innerHTML = html;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Auto-run on start
+        window.onload = () => {
+            runMedicalDemo();
+        };
+    </script>
+</body>
+</html>
