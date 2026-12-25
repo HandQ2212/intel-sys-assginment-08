@@ -1,3 +1,4 @@
+# Assignment 07: Cơ sở tri thức, Kiến trúc RAG và Triển khai với AI Agent
 # Assignment 08: Cơ sở tri thức, Kiến trúc RAG và Triển khai với AI Agent
 > **Học phần:** Phát triển các hệ thống thông minh (Intelligent Systems)  
 > **Giảng viên hướng dẫn:** PGS.TS. Trần Đình Quế  
